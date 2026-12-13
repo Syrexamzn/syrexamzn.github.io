@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>JUCE Planer – Connected</title><link rel="stylesheet" href="style.css"><link rel="icon" href="icon.png"></head>
+<body><main>
+<h1>JUCE Planer</h1>
+<div id="ok" hidden><p>TikTok has been connected. Copy this code and paste it into JUCE Planer within a few minutes:</p>
+<p><input id="code" readonly style="width:100%;font:16px monospace;padding:10px"></p>
+<p><button id="kopie" style="font-size:16px;padding:8px 16px">Copy code</button></p></div>
+<div id="fehler" hidden><p>TikTok did not return a code.</p><p id="grund" class="klein"></p></div>
+<p class="klein"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
+<script>
+const p = new URLSearchParams(location.search);
+if (p.get("code")) {
+  document.getElementById("ok").hidden = false;
+  document.getElementById("code").value = p.get("code");
+  document.getElementById("kopie").onclick = () => navigator.clipboard.writeText(p.get("code"));
+} else {
+  document.getElementById("fehler").hidden = false;
+  document.getElementById("grund").textContent = (p.get("error") || "") + " " + (p.get("error_description") || "");
+}
+</script>
+</main></body></html>
